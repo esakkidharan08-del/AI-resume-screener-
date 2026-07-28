@@ -1,0 +1,25 @@
+Alex Rivera
+Email: alex.rivera@example.com | Phone: (555) 019-2834 | Location: San Francisco, CA
+GitHub: github.com/arivera-dev | LinkedIn: linkedin.com/in/alexrivera-dev
+
+SUMMARY:
+Senior Full Stack Engineer with 5+ years of experience designing and scaling web applications, REST APIs, and cloud services. Expertise in Python, Flask, Django, React, TypeScript, PostgreSQL, and Docker.
+
+TECHNICAL SKILLS:
+• Languages: Python, TypeScript, JavaScript, SQL, HTML5, CSS3
+• Frontend: React, Redux, Tailwind CSS, Next.js
+• Backend: Flask, Django, Node.js, Express, REST APIs, GraphQL
+• Databases & Tools: PostgreSQL, SQLite, Redis, Docker, Git, CI/CD pipelines, pytest, Jest
+
+WORK EXPERIENCE:
+Senior Software Engineer | TechFlow Solutions | 2023 - Present
+• Engineered high-throughput REST microservices using Python Flask and PostgreSQL, handling 2M+ daily requests.
+• Built interactive recruiter dashboards using React, TypeScript, and Tailwind CSS.
+• Automated CI/CD deployment pipelines using Docker and GitHub Actions, reducing release cycle time by 40%.
+
+Full Stack Developer | CloudScale Inc. | 2021 - 2023
+• Developed real-time analytics platform with React and Python.
+• Wrote comprehensive unit test suites using pytest and Jest achieving 90%+ code coverage.
+
+EDUCATION:
+B.S. in Computer Science | University of California, Berkeley (2021)

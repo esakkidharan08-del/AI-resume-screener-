@@ -1,0 +1,16 @@
+Jordan Lee
+Email: jordan.lee@example.com | San Jose, CA
+
+SUMMARY:
+AI / Machine Learning Engineer with 4 years of experience building NLP models, vector embeddings, and PyTorch pipelines.
+
+SKILLS:
+Python, PyTorch, TensorFlow, scikit-learn, NLP, LLM, Docker, AWS, SQL, NumPy, Pandas, REST APIs.
+
+EXPERIENCE:
+Machine Learning Engineer | DataVision AI (2022 - Present)
+• Fine-tuned LLM transformer models for document parsing and similarity search.
+• Deployed scalable Python REST APIs on AWS containerized with Docker.
+
+EDUCATION:
+M.S. in Artificial Intelligence | Stanford University (2022)
