@@ -105,12 +105,12 @@ export const DashboardPage: React.FC = () => {
     <AppLayout pageTitle="AI Resume Screener">
       <div className="space-y-8">
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-color)]">
           <div>
-            <h2 className="text-2xl font-display font-bold text-white tracking-tight">
+            <h2 className="text-2xl font-display font-bold text-[var(--text-heading)] tracking-tight">
               Screen & Rank Candidates
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
               Upload job descriptions and candidate resumes to analyze technical skills, experience fit, and TF-IDF similarity.
             </p>
           </div>
@@ -119,7 +119,7 @@ export const DashboardPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => handleExport('csv')}
-                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-semibold flex items-center gap-2 transition-colors"
+                className="px-4 py-2 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--hover-bg)] border border-[var(--border-color)] text-[var(--text-heading)] text-xs font-semibold flex items-center gap-2 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Export CSV</span>
@@ -148,8 +148,8 @@ export const DashboardPage: React.FC = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column: Job Description & Samples */}
-              <div className="p-6 rounded-3xl glass-card border border-slate-800 space-y-5">
-                <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
+              <div className="p-6 rounded-3xl glass-card border border-[var(--border-color)] space-y-5">
+                <h3 className="font-display font-bold text-base text-[var(--text-heading)] flex items-center gap-2">
                   <FileText className="w-4 h-4 text-indigo-400" />
                   Step 1: Job Description
                 </h3>
@@ -157,34 +157,34 @@ export const DashboardPage: React.FC = () => {
                 <SampleJdSelector onSelect={handleSelectSampleJd} />
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">Job Title *</label>
+                  <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Job Title *</label>
                   <input
                     type="text"
                     required
                     value={jobTitle}
                     onChange={(e) => setJobTitle(e.target.value)}
                     placeholder="e.g. Senior Full Stack Engineer"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">Job Description & Requirements *</label>
+                  <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Job Description & Requirements *</label>
                   <textarea
                     required
                     value={jobDescription}
                     onChange={(e) => setJobDescription(e.target.value)}
                     placeholder="Paste job description requirements, technical skills, and experience criteria..."
                     rows={8}
-                    className="w-full p-4 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors leading-relaxed"
+                    className="w-full p-4 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors leading-relaxed"
                   />
                 </div>
               </div>
 
               {/* Right Column: Resume Upload Zone */}
-              <div className="p-6 rounded-3xl glass-card border border-slate-800 space-y-5 flex flex-col justify-between">
+              <div className="p-6 rounded-3xl glass-card border border-[var(--border-color)] space-y-5 flex flex-col justify-between">
                 <div className="space-y-5">
-                  <h3 className="font-display font-bold text-base text-white flex items-center gap-2">
+                  <h3 className="font-display font-bold text-base text-[var(--text-heading)] flex items-center gap-2">
                     <UploadCloud className="w-4 h-4 text-purple-400" />
                     Step 2: Candidate Resumes
                   </h3>
@@ -198,7 +198,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
 
                 {/* Submit Trigger */}
-                <div className="pt-4 border-t border-slate-800">
+                <div className="pt-4 border-t border-[var(--border-color)]">
                   <button
                     type="submit"
                     disabled={isScreening || (!files.length && !rawTexts.length)}
@@ -242,44 +242,44 @@ export const DashboardPage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
             {/* Top Metric Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+              <div className="p-5 rounded-2xl glass-card border border-[var(--border-color)] space-y-1">
+                <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs font-semibold">
                   <span>Candidates Screened</span>
                   <Users className="w-4 h-4 text-indigo-400" />
                 </div>
-                <div className="text-2xl font-display font-extrabold text-white">{sessionResult.candidate_count}</div>
+                <div className="text-2xl font-display font-extrabold text-[var(--text-heading)]">{sessionResult.candidate_count}</div>
               </div>
 
-              <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+              <div className="p-5 rounded-2xl glass-card border border-[var(--border-color)] space-y-1">
+                <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs font-semibold">
                   <span>Top Candidate Score</span>
                   <Award className="w-4 h-4 text-amber-400" />
                 </div>
                 <div className="text-2xl font-display font-extrabold text-amber-300">{sessionResult.top_score}%</div>
               </div>
 
-              <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+              <div className="p-5 rounded-2xl glass-card border border-[var(--border-color)] space-y-1">
+                <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs font-semibold">
                   <span>Average Match Score</span>
                   <TrendingUp className="w-4 h-4 text-emerald-400" />
                 </div>
                 <div className="text-2xl font-display font-extrabold text-emerald-400">{sessionResult.average_score}%</div>
               </div>
 
-              <div className="p-5 rounded-2xl glass-card border border-slate-800 space-y-1">
-                <div className="flex items-center justify-between text-slate-400 text-xs font-semibold">
+              <div className="p-5 rounded-2xl glass-card border border-[var(--border-color)] space-y-1">
+                <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs font-semibold">
                   <span>Session Title</span>
                   <BarChart3 className="w-4 h-4 text-purple-400" />
                 </div>
-                <div className="text-xs font-semibold text-slate-200 truncate mt-1">{sessionResult.job_title}</div>
+                <div className="text-xs font-semibold text-[var(--text-heading)] truncate mt-1">{sessionResult.job_title}</div>
               </div>
             </div>
 
             {/* Candidate Cards Grid */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display font-bold text-lg text-white">Ranked Candidate Results</h3>
-                <span className="text-xs text-slate-400">Sorted by Fit Score</span>
+                <h3 className="font-display font-bold text-lg text-[var(--text-heading)]">Ranked Candidate Results</h3>
+                <span className="text-xs text-[var(--text-secondary)]">Sorted by Fit Score</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

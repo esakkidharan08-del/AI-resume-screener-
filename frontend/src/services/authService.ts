@@ -2,8 +2,8 @@ import { api } from './api';
 import type { AuthResponse, User } from '../types';
 
 export const authService = {
-  async login(email: string, password: string): Promise<AuthResponse> {
-    const response = await api.post<AuthResponse>('/auth/login', { email, password });
+  async login(email: string, password: string, rememberMe: boolean = true): Promise<AuthResponse> {
+    const response = await api.post<AuthResponse>('/auth/login', { email, password, remember_me: rememberMe });
     return response.data;
   },
 

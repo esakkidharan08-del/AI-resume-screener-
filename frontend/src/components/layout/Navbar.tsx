@@ -11,19 +11,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu, pageTitle = 'D
   const { user } = useAuth();
 
   return (
-    <header className="h-16 border-b border-slate-800/80 bg-slate-950/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8">
+    <header className="h-16 border-b border-[var(--border-color)] bg-[var(--navbar-bg)] backdrop-blur-md sticky top-0 z-30 flex items-center justify-between px-4 lg:px-8">
       <div className="flex items-center gap-3">
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={onOpenMobileMenu}
-          className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-colors"
+          className="lg:hidden p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)] transition-colors"
           aria-label="Open Mobile Menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-bold font-display text-slate-100 tracking-tight">{pageTitle}</h1>
+          <h1 className="text-lg font-bold font-display text-[var(--text-primary)] tracking-tight">{pageTitle}</h1>
         </div>
       </div>
 
@@ -36,13 +36,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu, pageTitle = 'D
 
         {/* User Badge Chip */}
         {user && (
-          <div className="flex items-center gap-2 pl-3 border-l border-slate-800">
+          <div className="flex items-center gap-2 pl-3 border-l border-[var(--border-color)]">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white uppercase shadow-md shadow-indigo-500/20">
               {user.full_name.charAt(0)}
             </div>
             <div className="hidden md:flex flex-col">
-              <span className="text-xs font-semibold text-slate-200 leading-tight">{user.full_name}</span>
-              <span className="text-[10px] text-slate-400 leading-tight">{user.company || 'Recruiter'}</span>
+              <span className="text-xs font-semibold text-[var(--text-heading)] leading-tight">{user.full_name}</span>
+              <span className="text-[10px] text-[var(--text-secondary)] leading-tight">{user.company || 'Recruiter'}</span>
             </div>
           </div>
         )}

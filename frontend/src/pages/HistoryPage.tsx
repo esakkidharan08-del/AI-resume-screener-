@@ -68,24 +68,24 @@ export const HistoryPage: React.FC = () => {
     <AppLayout pageTitle="Screening History">
       <div className="space-y-6">
         {/* Header & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-color)]">
           <div>
-            <h2 className="text-2xl font-display font-bold text-white tracking-tight">
+            <h2 className="text-2xl font-display font-bold text-[var(--text-heading)] tracking-tight">
               Screening History
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
               Review and export past candidate screening sessions tied to your account.
             </p>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by job title..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500 transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 transition-colors"
             />
           </div>
         </div>
@@ -101,21 +101,21 @@ export const HistoryPage: React.FC = () => {
         {loading ? (
           <SkeletonTable />
         ) : filteredSessions.length === 0 ? (
-          <div className="p-12 rounded-3xl glass-card border border-slate-800 text-center space-y-4 my-8">
-            <div className="w-12 h-12 rounded-2xl bg-slate-900 text-slate-600 mx-auto flex items-center justify-center">
+          <div className="p-12 rounded-3xl glass-card border border-[var(--border-color)] text-center space-y-4 my-8">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--bg-elevated)] text-[var(--text-secondary)] mx-auto flex items-center justify-center">
               <History className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-display font-bold text-slate-200">No Screening History Found</h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            <h3 className="text-base font-display font-bold text-[var(--text-heading)]">No Screening History Found</h3>
+            <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
               You haven't completed any candidate screenings yet. Run a screening from your dashboard to see records here.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
             {/* History Sessions List */}
-            <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
-              <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-slate-950/80 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-[10px]">
+            <div className="overflow-x-auto rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)]">
+              <table className="w-full text-left text-xs text-[var(--text-secondary)]">
+                <thead className="bg-[var(--bg-primary)] text-[var(--text-secondary)] font-semibold border-b border-[var(--border-color)] uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="p-4">Session Title</th>
                     <th className="p-4">Candidates</th>
@@ -125,19 +125,19 @@ export const HistoryPage: React.FC = () => {
                     <th className="p-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
+                <tbody className="divide-y divide-[var(--border-color)]">
                   {filteredSessions.map((session) => (
-                    <tr key={session.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="p-4 font-semibold text-slate-100 flex items-center gap-2">
+                    <tr key={session.id} className="hover:bg-[var(--hover-bg)] transition-colors">
+                      <td className="p-4 font-semibold text-[var(--text-primary)] flex items-center gap-2">
                         <History className="w-4 h-4 text-indigo-400 shrink-0" />
                         <div>
                           <div className="font-bold">{session.job_title}</div>
-                          <div className="text-[10px] text-slate-400">{session.title}</div>
+                          <div className="text-[10px] text-[var(--text-secondary)]">{session.title}</div>
                         </div>
                       </td>
                       <td className="p-4">
                         <span className="flex items-center gap-1.5 font-medium">
-                          <Users className="w-3.5 h-3.5 text-slate-500" />
+                          <Users className="w-3.5 h-3.5 text-[var(--text-icon)]" />
                           {session.candidate_count}
                         </span>
                       </td>
@@ -146,10 +146,10 @@ export const HistoryPage: React.FC = () => {
                           {session.top_score}%
                         </Badge>
                       </td>
-                      <td className="p-4 font-medium text-slate-300">
+                      <td className="p-4 font-medium text-[var(--text-secondary)]">
                         {session.average_score}%
                       </td>
-                      <td className="p-4 text-slate-400 text-[11px]">
+                      <td className="p-4 text-[var(--text-secondary)] text-[11px]">
                         {new Date(session.created_at).toLocaleDateString()}
                       </td>
                       <td className="p-4 text-right space-x-2">
@@ -162,7 +162,7 @@ export const HistoryPage: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleExport(session.id, 'csv')}
-                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                          className="p-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--hover-bg)] text-[var(--text-secondary)] transition-colors"
                           title="Export CSV"
                         >
                           <Download className="w-4 h-4" />
@@ -183,14 +183,14 @@ export const HistoryPage: React.FC = () => {
 
             {/* Detailed View Modal for Selected Session Candidates */}
             {selectedSession && (
-              <div className="p-6 rounded-3xl glass-card border border-slate-800 space-y-4">
+              <div className="p-6 rounded-3xl glass-card border border-[var(--border-color)] space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display font-bold text-base text-white">
+                  <h3 className="font-display font-bold text-base text-[var(--text-heading)]">
                     Candidates for "{selectedSession.job_title}"
                   </h3>
                   <button
                     onClick={() => setSelectedSession(null)}
-                    className="text-xs text-slate-400 hover:text-slate-200"
+                    className="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     Close Session View
                   </button>
@@ -198,15 +198,15 @@ export const HistoryPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {selectedSession.candidates?.map((cand, i) => (
-                    <div key={cand.id || i} className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                    <div key={cand.id || i} className="p-4 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-xs text-slate-100">{cand.candidate_name}</span>
+                        <span className="font-bold text-xs text-[var(--text-primary)]">{cand.candidate_name}</span>
                         <Badge variant="purple" size="sm">{cand.fit_score}%</Badge>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-2 italic">"{cand.summary}"</p>
+                      <p className="text-[11px] text-[var(--text-secondary)] line-clamp-2 italic">"{cand.summary}"</p>
                       <button
                         onClick={() => setSelectedCandidate(cand)}
-                        className="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-600 text-slate-300 hover:text-white text-[11px] font-semibold transition-colors mt-2"
+                        className="w-full py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-indigo-600 text-[var(--text-secondary)] hover:text-white text-[11px] font-semibold transition-colors mt-2"
                       >
                         Inspect Details
                       </button>

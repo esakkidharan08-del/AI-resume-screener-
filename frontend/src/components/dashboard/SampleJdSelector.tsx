@@ -56,7 +56,7 @@ export const SampleJdSelector: React.FC<SampleJdSelectorProps> = ({ onSelect }) 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+        <label className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
           Or load a sample Job Description:
         </label>
@@ -70,17 +70,17 @@ export const SampleJdSelector: React.FC<SampleJdSelectorProps> = ({ onSelect }) 
               key={jd.id}
               type="button"
               onClick={() => onSelect(jd)}
-              className="p-3 rounded-xl bg-slate-900/60 hover:bg-indigo-500/10 border border-slate-800 hover:border-indigo-500/30 text-left transition-all group flex flex-col justify-between"
+              className="p-3 rounded-xl bg-[var(--bg-surface)] hover:bg-indigo-500/10 border border-[var(--border-color)] hover:border-indigo-500/30 text-left transition-all group flex flex-col justify-between"
             >
               <div className="flex items-center gap-2.5 mb-1.5">
                 <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-bold text-slate-200 group-hover:text-indigo-300 transition-colors line-clamp-1">
+                <span className="text-xs font-bold text-[var(--text-heading)] group-hover:text-indigo-300 transition-colors line-clamp-1">
                   {jd.title}
                 </span>
               </div>
-              <span className="text-[10px] text-slate-500 font-medium">{jd.category}</span>
+              <span className="text-[10px] text-[var(--text-muted)] font-medium">{jd.category}</span>
             </button>
           );
         })}

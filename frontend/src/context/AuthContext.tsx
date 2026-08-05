@@ -8,7 +8,7 @@ interface AuthContextType {
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, pass: string) => Promise<void>;
+  login: (email: string, pass: string, rememberMe?: boolean) => Promise<void>;
   register: (email: string, pass: string, name?: string, comp?: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUser: (updated: User) => void;
@@ -50,8 +50,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     verifySession();
   }, [token]);
 
-  const login = async (email: string, pass: string) => {
-    const res = await authService.login(email, pass);
+  const login = async (email: string, pass: string, rememberMe: boolean = true) => {
+    const res = await authService.login(email, pass, rememberMe);
     setToken(res.access_token);
     setUser(res.user);
     localStorage.setItem('screenai_token', res.access_token);
@@ -70,6 +70,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     await authService.logout();
     setToken(null);
     setUser(null);
+    localStorage.removeItem('screenai_token');
+    localStorage.removeItem('screenai_user');
   };
 
   const updateUser = (updated: User) => {

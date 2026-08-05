@@ -36,10 +36,10 @@ const ToastItem: React.FC<{ toast: ToastMessage; onDismiss: (id: string) => void
   };
 
   const borders = {
-    success: 'border-emerald-500/30 bg-slate-900/90',
-    error: 'border-rose-500/30 bg-slate-900/90',
-    warning: 'border-amber-500/30 bg-slate-900/90',
-    info: 'border-sky-500/30 bg-slate-900/90',
+    success: 'border-emerald-500/30 bg-[var(--bg-surface)]',
+    error: 'border-rose-500/30 bg-[var(--bg-surface)]',
+    warning: 'border-amber-500/30 bg-[var(--bg-surface)]',
+    info: 'border-sky-500/30 bg-[var(--bg-surface)]',
   };
 
   return (
@@ -47,16 +47,16 @@ const ToastItem: React.FC<{ toast: ToastMessage; onDismiss: (id: string) => void
       initial={{ opacity: 0, y: 20, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.95 }}
-      className={`pointer-events-auto p-4 rounded-xl border backdrop-blur-md shadow-2xl flex items-start gap-3 text-slate-100 ${borders[toast.type]}`}
+      className={`pointer-events-auto p-4 rounded-xl border backdrop-blur-md shadow-2xl flex items-start gap-3 text-[var(--text-primary)] ${borders[toast.type]}`}
     >
       {icons[toast.type]}
       <div className="flex-1 min-w-0">
-        <h4 className="text-sm font-semibold text-slate-100">{toast.title}</h4>
-        {toast.description && <p className="text-xs text-slate-400 mt-0.5">{toast.description}</p>}
+        <h4 className="text-sm font-semibold text-[var(--text-heading)]">{toast.title}</h4>
+        {toast.description && <p className="text-xs text-[var(--text-secondary)] mt-0.5">{toast.description}</p>}
       </div>
       <button
         onClick={() => onDismiss(toast.id)}
-        className="text-slate-400 hover:text-slate-200 transition-colors p-1"
+        className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-1"
       >
         <X className="w-4 h-4" />
       </button>

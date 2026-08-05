@@ -23,7 +23,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children, pageTitle = 'Das
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex transition-colors duration-200">
       {/* Sidebar Navigation */}
       <Sidebar
         collapsed={collapsed}

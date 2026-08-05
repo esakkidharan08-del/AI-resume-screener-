@@ -21,7 +21,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
     if (rank === 1) return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
     if (rank === 2) return 'bg-slate-300/20 text-slate-200 border-slate-400/30';
     if (rank === 3) return 'bg-amber-700/20 text-amber-400 border-amber-700/30';
-    return 'bg-slate-800 text-slate-400 border-slate-700';
+    return 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-color)]';
   };
 
   return (
@@ -37,11 +37,11 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
             #{rank}
           </span>
           <div>
-            <h3 className="font-display font-bold text-base text-slate-100 group-hover:text-indigo-300 transition-colors">
+            <h3 className="font-display font-bold text-base text-[var(--text-primary)] group-hover:text-indigo-300 transition-colors">
               {candidate.candidate_name}
             </h3>
-            <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
-              <FileText className="w-3.5 h-3.5 text-slate-500" />
+            <p className="text-xs text-[var(--text-secondary)] flex items-center gap-1.5 mt-0.5">
+              <FileText className="w-3.5 h-3.5 text-[var(--text-icon)]" />
               <span className="truncate max-w-[180px]">{candidate.filename}</span>
             </p>
           </div>
@@ -52,18 +52,18 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
           <Badge variant={getScoreBadgeVariant(candidate.fit_score)} size="md">
             {candidate.fit_score.toFixed(1)}% Match
           </Badge>
-          <span className="text-[10px] text-slate-500 mt-1 font-medium">Overall Fit Score</span>
+          <span className="text-[10px] text-[var(--text-muted)] mt-1 font-medium">Overall Fit Score</span>
         </div>
       </div>
 
       {/* Metric Breakdown Bars */}
-      <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
+      <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)]">
         <div>
-          <div className="flex justify-between text-[11px] font-medium text-slate-400 mb-1">
+          <div className="flex justify-between text-[11px] font-medium text-[var(--text-secondary)] mb-1">
             <span>Keyword Match</span>
-            <span className="text-slate-200">{candidate.keyword_score}%</span>
+            <span className="text-[var(--text-heading)]">{candidate.keyword_score}%</span>
           </div>
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
               style={{ width: `${candidate.keyword_score}%` }}
@@ -72,11 +72,11 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
         </div>
 
         <div>
-          <div className="flex justify-between text-[11px] font-medium text-slate-400 mb-1">
+          <div className="flex justify-between text-[11px] font-medium text-[var(--text-secondary)] mb-1">
             <span>Experience Score</span>
-            <span className="text-slate-200">{candidate.experience_score}%</span>
+            <span className="text-[var(--text-heading)]">{candidate.experience_score}%</span>
           </div>
-          <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
               style={{ width: `${candidate.experience_score}%` }}
@@ -87,7 +87,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
 
       {/* Matching Skills Tags */}
       <div>
-        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-2">
+        <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider block mb-2">
           Matched Skills ({candidate.matching_skills.length}):
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -97,7 +97,7 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
             </Badge>
           ))}
           {candidate.matching_skills.length > 5 && (
-            <span className="text-[10px] font-medium text-slate-500 self-center">
+            <span className="text-[10px] font-medium text-[var(--text-muted)] self-center">
               +{candidate.matching_skills.length - 5} more
             </span>
           )}
@@ -105,14 +105,14 @@ export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, o
       </div>
 
       {/* Summary Snippet */}
-      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed italic bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/40">
+      <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed italic bg-[var(--bg-surface)] p-2.5 rounded-lg border border-[var(--border-color)]">
         "{candidate.summary}"
       </p>
 
       {/* Footer Action */}
       <button
         onClick={() => onOpenDetail(candidate)}
-        className="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-indigo-600/90 text-slate-200 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all group-hover:shadow-lg group-hover:shadow-indigo-500/10"
+        className="w-full py-2.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-indigo-600/90 text-[var(--text-heading)] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all group-hover:shadow-lg group-hover:shadow-indigo-500/10"
       >
         <span>View Full Candidate Analysis</span>
         <ChevronRight className="w-4 h-4" />

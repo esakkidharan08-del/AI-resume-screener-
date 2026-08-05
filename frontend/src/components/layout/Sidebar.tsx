@@ -53,31 +53,31 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
       {mobileOpen && (
         <div 
           onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[var(--overlay-bg)] backdrop-blur-sm lg:hidden"
         />
       )}
 
       {/* Sidebar Drawer */}
       <aside
-       className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-slate-900/95 dark:bg-slate-900/90 border-r border-slate-800 transition-all duration-300 backdrop-blur-xl w-64 ${
+       className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[var(--sidebar-bg)] border-r border-[var(--border-color)] transition-all duration-300 backdrop-blur-xl w-64 ${
   collapsed ? 'lg:w-20' : 'lg:w-64'
 } ${
   mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
 }`}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800/80">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-color)]">
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             {!isEffectivelyCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-lg font-bold text-slate-100 tracking-tight flex items-center gap-1.5">
+                <span className="font-display text-lg font-bold text-[var(--text-heading)] tracking-tight flex items-center gap-1.5">
                   Screen<span className="text-indigo-400">AI</span>
                   <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold border border-indigo-500/30">PRO</span>
                 </span>
-                <span className="text-[11px] text-slate-400 truncate">Recruiter Intelligence</span>
+                <span className="text-[11px] text-[var(--text-secondary)] truncate">Recruiter Intelligence</span>
               </div>
             )}
           </div>
@@ -85,7 +85,7 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
           {/* Desktop Toggle Button */}
           <button
             onClick={onToggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800/70 transition-colors"
+            className="hidden lg:flex p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)] transition-colors"
             title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           >
             {collapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
@@ -105,7 +105,7 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
                   `flex items-center gap-3.5 px-3 py-3 rounded-xl font-medium text-sm transition-all group ${
                     isActive
                       ? 'bg-gradient-to-r from-indigo-500/20 to-purple-500/10 text-indigo-300 border border-indigo-500/30 shadow-inner'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--hover-bg)]'
                   } ${isEffectivelyCollapsed ? 'justify-center px-0' : ''}`
                 }
                 title={isEffectivelyCollapsed ? item.label : undefined}
@@ -119,23 +119,23 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
 
         {/* Theme & Pro Feature Banner (if expanded) */}
         {!isEffectivelyCollapsed && (
-          <div className="p-4 mx-3 mb-4 rounded-xl bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-slate-900 border border-indigo-500/20 text-xs space-y-2">
+          <div className="p-4 mx-3 mb-4 rounded-xl bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-[var(--bg-surface)] border border-indigo-500/20 text-xs space-y-2">
             <div className="flex items-center gap-2 text-indigo-300 font-semibold">
               <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
               <span>TF-IDF + Skill Match v2</span>
             </div>
-            <p className="text-slate-400 leading-relaxed text-[11px]">
+            <p className="text-[var(--text-secondary)] leading-relaxed text-[11px]">
               AI Screening active. Instant fit scoring, gap analysis, and CSV reporting.
             </p>
           </div>
         )}
 
         {/* Footer Actions & Profile */}
-        <div className="p-3 border-t border-slate-800/80 space-y-2">
+        <div className="p-3 border-t border-[var(--border-color)] space-y-2">
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--hover-bg)] transition-colors ${
               isEffectivelyCollapsed ? 'justify-center px-0' : ''
             }`}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -162,13 +162,13 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
 
           {/* User Profile Footer */}
           {!isEffectivelyCollapsed && user && (
-            <div className="flex items-center gap-3 pt-2 mt-2 border-t border-slate-800/60 px-1">
+            <div className="flex items-center gap-3 pt-2 mt-2 border-t border-[var(--border-color)] px-1">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-xs font-bold text-white uppercase shrink-0">
                 {user.full_name.charAt(0)}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-semibold text-slate-200 truncate">{user.full_name}</span>
-                <span className="text-[10px] text-slate-400 truncate">{user.email}</span>
+                <span className="text-xs font-semibold text-[var(--text-heading)] truncate">{user.full_name}</span>
+                <span className="text-[10px] text-[var(--text-secondary)] truncate">{user.email}</span>
               </div>
             </div>
           )}

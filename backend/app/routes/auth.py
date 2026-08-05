@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
+from datetime import timedelta
 from app.models import db, User
 from app.utils.validators import is_valid_email, is_valid_password
 
@@ -29,7 +30,11 @@ def register():
         db.session.add(user)
         db.session.commit()
 
-        access_token = create_access_token(identity=str(user.id))
+        # New accounts get a 30-day token by default
+        access_token = create_access_token(
+            identity=str(user.id),
+            expires_delta=timedelta(days=30)
+        )
         return jsonify({
             "message": "User registered successfully.",
             "access_token": access_token,
@@ -45,6 +50,7 @@ def login():
     data = request.get_json() or {}
     email = data.get("email", "").strip().lower()
     password = data.get("password", "")
+    remember_me = data.get("remember_me", True)
 
     if not email or not password:
         return jsonify({"error": "Email and password are required."}), 400
@@ -53,7 +59,10 @@ def login():
     if not user or not user.check_password(password):
         return jsonify({"error": "Invalid email or password."}), 401
 
-    access_token = create_access_token(identity=str(user.id))
+    # 30 days if remember me is checked, otherwise 1 day
+    expiry = timedelta(days=30) if remember_me else timedelta(days=1)
+    access_token = create_access_token(identity=str(user.id), expires_delta=expiry)
+
     return jsonify({
         "message": "Login successful.",
         "access_token": access_token,
