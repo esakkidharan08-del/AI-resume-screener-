@@ -7,7 +7,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB)
 ![Flask](https://img.shields.io/badge/Flask-3.0-000000)
 
-🔗 **Live Demo:** [ai-resume-screener.vercel.app](https://ai-resume-screener.vercel.app)
+🔗 **Live Demo:** [ai-resume-screener.vercel.app](https://ai-resume-screener-mocha.vercel.app/)
 
 ---
 
