@@ -1,17 +1,16 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  History, 
-  HelpCircle, 
-  Settings, 
-  LogOut, 
-  ChevronLeft, 
+import {
+  LayoutDashboard,
+  History,
+  HelpCircle,
+  Settings,
+  LogOut,
+  ChevronLeft,
   ChevronRight,
-  Sparkles,
-  Zap,
+  ScanLine,
   Moon,
-  Sun
+  Sun,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
@@ -23,17 +22,16 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ 
-  collapsed, 
-  onToggleCollapse, 
-  mobileOpen, 
-  onCloseMobile 
+export const Sidebar: React.FC<SidebarProps> = ({
+  collapsed,
+  onToggleCollapse,
+  mobileOpen,
+  onCloseMobile,
 }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  // Only collapse visually on desktop; mobile drawer is always full-width/expanded
-const isEffectivelyCollapsed = collapsed && !mobileOpen;
+  const isEffectivelyCollapsed = collapsed && !mobileOpen;
 
   const handleLogout = async () => {
     await logout();
@@ -49,51 +47,47 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {mobileOpen && (
-        <div 
+        <div
           onClick={onCloseMobile}
           className="fixed inset-0 z-40 bg-[var(--overlay-bg)] backdrop-blur-sm lg:hidden"
+          aria-hidden="true"
         />
       )}
 
-      {/* Sidebar Drawer */}
       <aside
-       className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[var(--sidebar-bg)] border-r border-[var(--border-color)] transition-all duration-300 backdrop-blur-xl w-64 ${
-  collapsed ? 'lg:w-20' : 'lg:w-64'
-} ${
-  mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-}`}
+        className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[var(--sidebar-bg)] glass-nav border-r transition-all duration-300 w-64 ${
+          collapsed ? 'lg:w-20' : 'lg:w-64'
+        } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        aria-label="Primary"
       >
-        {/* Brand Header */}
+        {/* Brand */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-color)]">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'var(--grad-primary)' }}>
+              <ScanLine className="w-5 h-5 text-white" strokeWidth={2.2} />
             </div>
             {!isEffectivelyCollapsed && (
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-lg font-bold text-[var(--text-heading)] tracking-tight flex items-center gap-1.5">
-                  Screen<span className="text-indigo-400">AI</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold border border-indigo-500/30">PRO</span>
+                <span className="font-display text-lg font-bold text-[var(--text-heading)] tracking-tight leading-tight">
+                  Screen<span style={{ color: 'var(--accent)' }}>AI</span>
                 </span>
-                <span className="text-[11px] text-[var(--text-secondary)] truncate">Recruiter Intelligence</span>
+                <span className="text-[11px] text-[var(--text-secondary)] truncate">Recruiter workspace</span>
               </div>
             )}
           </div>
 
-          {/* Desktop Toggle Button */}
           <button
             onClick={onToggleCollapse}
-            className="hidden lg:flex p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)] transition-colors"
-            title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            className="hidden lg:flex btn btn-ghost p-1.5 rounded-lg focus-ring"
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {collapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Navigation Items */}
-        <div className="flex-1 py-6 px-3 space-y-1.5 overflow-y-auto">
+        {/* Navigation */}
+        <nav className="flex-1 py-6 px-3 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -102,72 +96,82 @@ const isEffectivelyCollapsed = collapsed && !mobileOpen;
                 to={item.path}
                 onClick={onCloseMobile}
                 className={({ isActive }) =>
-                  `flex items-center gap-3.5 px-3 py-3 rounded-xl font-medium text-sm transition-all group ${
+                  `relative flex items-center gap-3.5 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors focus-ring ${
                     isActive
-                      ? 'bg-gradient-to-r from-indigo-500/20 to-purple-500/10 text-indigo-300 border border-indigo-500/30 shadow-inner'
+                      ? 'text-[var(--text-heading)] bg-[var(--accent-glow)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--hover-bg)]'
                   } ${isEffectivelyCollapsed ? 'justify-center px-0' : ''}`
                 }
                 title={isEffectivelyCollapsed ? item.label : undefined}
               >
-                <Icon className={`w-5 h-5 shrink-0 transition-transform group-hover:scale-110`} />
-                {!isEffectivelyCollapsed && <span className="truncate">{item.label}</span>}
+                {({ isActive }) => (
+                  <>
+                    {isActive && !isEffectivelyCollapsed && (
+                      <span
+                        className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full"
+                        style={{ background: 'var(--grad-arc)' }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon
+                      className="w-5 h-5 shrink-0"
+                      style={isActive ? { color: 'var(--accent)' } : undefined}
+                    />
+                    {!isEffectivelyCollapsed && <span className="truncate">{item.label}</span>}
+                  </>
+                )}
               </NavLink>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Theme & Pro Feature Banner (if expanded) */}
+        {/* Scoring method note (real info about how the engine works) */}
         {!isEffectivelyCollapsed && (
-          <div className="p-4 mx-3 mb-4 rounded-xl bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-[var(--bg-surface)] border border-indigo-500/20 text-xs space-y-2">
-            <div className="flex items-center gap-2 text-indigo-300 font-semibold">
-              <Zap className="w-4 h-4 text-amber-400 fill-amber-400" />
-              <span>TF-IDF + Skill Match v2</span>
-            </div>
-            <p className="text-[var(--text-secondary)] leading-relaxed text-[11px]">
-              AI Screening active. Instant fit scoring, gap analysis, and CSV reporting.
+          <div className="mx-3 mb-4 p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-color)] space-y-1.5">
+            <div className="text-xs font-semibold text-[var(--text-heading)]">Scoring model</div>
+            <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+              Fit score blends keyword coverage, TF-IDF similarity, and experience match.
             </p>
           </div>
         )}
 
-        {/* Footer Actions & Profile */}
-        <div className="p-3 border-t border-[var(--border-color)] space-y-2">
-          {/* Theme Toggle Button */}
+        {/* Footer: theme, logout, profile */}
+        <div className="p-3 border-t border-[var(--border-color)] space-y-1.5">
           <button
             onClick={toggleTheme}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-heading)] hover:bg-[var(--hover-bg)] transition-colors ${
-              isEffectivelyCollapsed ? 'justify-center px-0' : ''
+            className={`btn btn-ghost w-full gap-3 px-3 py-2.5 rounded-xl text-xs focus-ring ${
+              isEffectivelyCollapsed ? 'justify-center px-0' : 'justify-start'
             }`}
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400 shrink-0" />
+              <Sun className="w-4 h-4 shrink-0" style={{ color: 'var(--warn-text)' }} />
             ) : (
-              <Moon className="w-4 h-4 text-indigo-400 shrink-0" />
+              <Moon className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
             )}
-            {!isEffectivelyCollapsed && <span>{theme === 'dark' ? 'Light Theme' : 'Dark Theme'}</span>}
+            {!isEffectivelyCollapsed && <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>}
           </button>
 
-          {/* Logout Button */}
           <button
             onClick={handleLogout}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors ${
-              isEffectivelyCollapsed ? 'justify-center px-0' : ''
+            className={`btn w-full gap-3 px-3 py-2.5 rounded-xl text-xs focus-ring text-[var(--bad-text)] hover:bg-[var(--bad-fill)] ${
+              isEffectivelyCollapsed ? 'justify-center px-0' : 'justify-start'
             }`}
-            title="Log out"
           >
             <LogOut className="w-4 h-4 shrink-0" />
-            {!isEffectivelyCollapsed && <span>Sign Out</span>}
+            {!isEffectivelyCollapsed && <span>Sign out</span>}
           </button>
 
-          {/* User Profile Footer */}
           {!isEffectivelyCollapsed && user && (
-            <div className="flex items-center gap-3 pt-2 mt-2 border-t border-[var(--border-color)] px-1">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-xs font-bold text-white uppercase shrink-0">
-                {user.full_name.charAt(0)}
+            <div className="flex items-center gap-3 pt-2 mt-1 border-t border-[var(--border-color)] px-1">
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white uppercase shrink-0"
+                style={{ background: 'var(--grad-primary)' }}
+              >
+                {user.full_name.charAt(0) || user.email.charAt(0)}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-semibold text-[var(--text-heading)] truncate">{user.full_name}</span>
+                <span className="text-xs font-semibold text-[var(--text-heading)] truncate">{user.full_name || 'Recruiter'}</span>
                 <span className="text-[10px] text-[var(--text-secondary)] truncate">{user.email}</span>
               </div>
             </div>

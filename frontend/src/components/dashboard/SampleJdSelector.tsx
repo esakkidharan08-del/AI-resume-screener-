@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Code2, Cpu, BarChart3 } from 'lucide-react';
+import { Code2, Cpu, BarChart3 } from 'lucide-react';
 
 interface SampleJd {
   id: string;
@@ -20,7 +20,7 @@ Key Requirements:
 - Expert in Python (Flask or Django), TypeScript, React, and REST APIs
 - Hands-on experience with SQL databases (PostgreSQL/SQLite), Docker, and Git CI/CD
 - Strong understanding of state management, unit testing (pytest/jest), and microservices architecture
-- Bachelor's degree in Computer Science or equivalent experience.`
+- Bachelor's degree in Computer Science or equivalent experience.`,
   },
   {
     id: 'ai-ml',
@@ -32,7 +32,7 @@ Requirements:
 - 3+ years experience with Python, PyTorch, TensorFlow, scikit-learn, and NLP models
 - Proficiency in vector databases, prompt engineering, and RESTful web services
 - Experience with Docker, AWS/GCP deployment, and data preprocessing
-- Strong foundation in linear algebra and machine learning evaluation metrics.`
+- Strong foundation in linear algebra and machine learning evaluation metrics.`,
   },
   {
     id: 'product',
@@ -44,8 +44,8 @@ Requirements:
 - 5+ years experience in product management for developer tools or cloud platforms
 - Strong agile/scrum workflow experience using Jira, user research, and data metrics
 - Ability to bridge business strategy with technical software engineering requirements
-- Excellent written and verbal communication skills.`
-  }
+- Excellent written and verbal communication skills.`,
+  },
 ];
 
 interface SampleJdSelectorProps {
@@ -54,13 +54,10 @@ interface SampleJdSelectorProps {
 
 export const SampleJdSelector: React.FC<SampleJdSelectorProps> = ({ onSelect }) => {
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <label className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-          Or load a sample Job Description:
-        </label>
-      </div>
+    <div className="space-y-2.5">
+      <label className="text-xs font-semibold text-[var(--text-secondary)]">
+        Load a sample job description
+      </label>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {SAMPLE_JDS.map((jd) => {
@@ -70,15 +67,13 @@ export const SampleJdSelector: React.FC<SampleJdSelectorProps> = ({ onSelect }) 
               key={jd.id}
               type="button"
               onClick={() => onSelect(jd)}
-              className="p-3 rounded-xl bg-[var(--bg-surface)] hover:bg-indigo-500/10 border border-[var(--border-color)] hover:border-indigo-500/30 text-left transition-all group flex flex-col justify-between"
+              className="p-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--hover-bg)] border border-[var(--border-color)] hover:border-[var(--border-strong)] text-left transition-all group flex flex-col justify-between focus-ring"
             >
               <div className="flex items-center gap-2.5 mb-1.5">
-                <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                <div className="p-1.5 rounded-lg bg-[var(--accent-glow)]" style={{ color: 'var(--accent)' }}>
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-xs font-bold text-[var(--text-heading)] group-hover:text-indigo-300 transition-colors line-clamp-1">
-                  {jd.title}
-                </span>
+                <span className="text-xs font-bold text-[var(--text-heading)] line-clamp-1">{jd.title}</span>
               </div>
               <span className="text-[10px] text-[var(--text-muted)] font-medium">{jd.category}</span>
             </button>

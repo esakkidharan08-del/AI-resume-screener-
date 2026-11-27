@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Mail, Lock, User, Building2, ArrowRight, AlertCircle } from 'lucide-react';
+import { ScanLine, Mail, Lock, User, Building2, ArrowRight, AlertCircle } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [fullName, setFullName] = useState<string>('');
-  const [company, setCompany] = useState<string>('');
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [company, setCompany] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,10 +25,8 @@ export const RegisterPage: React.FC = () => {
       setError('Password must be at least 6 characters long.');
       return;
     }
-
     setLoading(true);
     setError('');
-
     try {
       await register(email, password, fullName, company);
       navigate('/dashboard', { replace: true });
@@ -39,118 +37,68 @@ export const RegisterPage: React.FC = () => {
     }
   };
 
+  const fields = [
+    { id: 'fullName', label: 'Full name', icon: User, type: 'text', value: fullName, set: setFullName, placeholder: 'Sarah Connor', required: false },
+    { id: 'email', label: 'Work email *', icon: Mail, type: 'email', value: email, set: setEmail, placeholder: 'sarah@company.com', required: true },
+    { id: 'company', label: 'Company or agency', icon: Building2, type: 'text', value: company, set: setCompany, placeholder: 'Talent Partners', required: false },
+  ];
+
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-6 bg-grid-pattern relative">
-      <div className="w-full max-w-md space-y-6">
-        {/* Brand Header */}
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-6 relative overflow-hidden">
+      <div className="aurora" aria-hidden="true" />
+      <div className="relative z-10 w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex items-center gap-2 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-              <Sparkles className="w-5 h-5 text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-2 focus-ring rounded-lg">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'var(--grad-primary)' }}>
+              <ScanLine className="w-5 h-5 text-white" strokeWidth={2.2} />
             </div>
             <span className="font-display text-2xl font-bold text-[var(--text-heading)] tracking-tight">
-              Screen<span className="text-indigo-400">AI</span>
+              Screen<span style={{ color: 'var(--accent)' }}>AI</span>
             </span>
           </Link>
-          <h2 className="text-2xl font-display font-bold text-[var(--text-heading)]">Create Your Account</h2>
-          <p className="text-xs text-[var(--text-secondary)]">Start screening resumes with AI intelligence today.</p>
+          <h2 className="text-2xl font-display font-bold text-[var(--text-heading)]">Create your account</h2>
+          <p className="text-xs text-[var(--text-secondary)]">Run your first resume screening in under a minute.</p>
         </div>
 
-        {/* Register Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="p-8 rounded-3xl glass-card border border-[var(--border-color)] shadow-2xl space-y-6"
-        >
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="card p-8 space-y-6 shadow-[var(--shadow-lift)]">
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-start gap-2.5">
+            <div className="p-3.5 rounded-xl chip-bad text-xs flex items-start gap-2.5" role="alert">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {fields.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div key={f.id}>
+                  <label htmlFor={f.id} className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">{f.label}</label>
+                  <div className="relative">
+                    <Icon className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5 pointer-events-none" />
+                    <input id={f.id} type={f.type} required={f.required} value={f.value} onChange={(e) => f.set(e.target.value)} placeholder={f.placeholder} className="input pl-10 pr-4 py-2.5 text-xs" />
+                  </div>
+                </div>
+              );
+            })}
+
             <div>
-              <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Full Name</label>
+              <label htmlFor="password" className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Password *</label>
               <div className="relative">
-                <User className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5" />
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Sarah Connor"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
-                />
+                <Lock className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5 pointer-events-none" />
+                <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" className="input pl-10 pr-4 py-2.5 text-xs" />
               </div>
             </div>
 
-            <div>
-              <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Work Email *</label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="sarah@company.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Company / Agency</label>
-              <div className="relative">
-                <Building2 className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5" />
-                <input
-                  type="text"
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Tech Talent Partners"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">Password *</label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-[var(--text-icon)] absolute left-3.5 top-3.5" />
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="•••••••• (Min 6 chars)"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--text-primary)] placeholder-[var(--text-muted)] text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-xs font-bold transition-all shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2"
-            >
-              {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-              ) : (
-                <>
-                  <span>Create Account & Continue</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
+            <button type="submit" disabled={loading} className="btn btn-primary w-full py-3 text-xs focus-ring">
+              {loading ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : (<><span>Create account</span><ArrowRight className="w-4 h-4" /></>)}
             </button>
           </form>
         </motion.div>
 
-        {/* Footer Link */}
         <p className="text-center text-xs text-[var(--text-muted)]">
           Already have an account?{' '}
-          <Link to="/login" className="text-indigo-400 font-semibold hover:underline">
-            Sign in
-          </Link>
+          <Link to="/login" className="font-semibold hover:underline focus-ring rounded" style={{ color: 'var(--accent)' }}>Sign in</Link>
         </p>
       </div>
     </div>

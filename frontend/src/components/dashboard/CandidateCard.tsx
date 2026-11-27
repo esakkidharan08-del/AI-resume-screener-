@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronRight, FileText } from 'lucide-react';
 import type { CandidateResult } from '../../types';
-import { Badge } from '../common/Badge';
+import { ScoreGauge, scoreTier } from '../common/ScoreGauge';
 
 interface CandidateCardProps {
   candidate: CandidateResult;
@@ -10,111 +10,97 @@ interface CandidateCardProps {
   onOpenDetail: (candidate: CandidateResult) => void;
 }
 
-export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, onOpenDetail }) => {
-  const getScoreBadgeVariant = (score: number) => {
-    if (score >= 80) return 'success';
-    if (score >= 60) return 'warning';
-    return 'error';
-  };
+const rankStyle = (rank: number) => {
+  if (rank === 1) return { color: 'var(--warn-text)', background: 'var(--warn-fill)', borderColor: 'var(--warn-edge)' };
+  return { color: 'var(--text-secondary)', background: 'var(--bg-elevated)', borderColor: 'var(--border-color)' };
+};
 
-  const getRankBadge = (rank: number) => {
-    if (rank === 1) return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-    if (rank === 2) return 'bg-slate-300/20 text-slate-200 border-slate-400/30';
-    if (rank === 3) return 'bg-amber-700/20 text-amber-400 border-amber-700/30';
-    return 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-color)]';
-  };
+const Meter: React.FC<{ label: string; value: number }> = ({ label, value }) => (
+  <div>
+    <div className="flex justify-between text-[11px] font-medium text-[var(--text-secondary)] mb-1">
+      <span>{label}</span>
+      <span className="font-mono text-[var(--text-heading)]">{value.toFixed(0)}</span>
+    </div>
+    <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+      <div className="h-full rounded-full" style={{ width: `${value}%`, background: 'var(--grad-arc)' }} />
+    </div>
+  </div>
+);
+
+export const CandidateCard: React.FC<CandidateCardProps> = ({ candidate, rank, onOpenDetail }) => {
+  const tier = scoreTier(candidate.fit_score);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      className="p-6 rounded-2xl glass-card hover:border-indigo-500/40 transition-all duration-200 flex flex-col justify-between space-y-4 group"
+      transition={{ duration: 0.35 }}
+      className="card card-interactive p-5 flex flex-col gap-4"
     >
-      {/* Header: Rank, Candidate Name, Fit Score */}
+      {/* Header */}
       <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className={`w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center ${getRankBadge(rank)}`}>
-            #{rank}
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className="w-7 h-7 rounded-lg border text-xs font-bold font-mono flex items-center justify-center shrink-0"
+            style={rankStyle(rank)}
+          >
+            {rank}
           </span>
-          <div>
-            <h3 className="font-display font-bold text-base text-[var(--text-primary)] group-hover:text-indigo-300 transition-colors">
-              {candidate.candidate_name}
-            </h3>
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-base text-[var(--text-heading)] truncate">{candidate.candidate_name}</h3>
             <p className="text-xs text-[var(--text-secondary)] flex items-center gap-1.5 mt-0.5">
-              <FileText className="w-3.5 h-3.5 text-[var(--text-icon)]" />
-              <span className="truncate max-w-[180px]">{candidate.filename}</span>
+              <FileText className="w-3.5 h-3.5 shrink-0 text-[var(--text-icon)]" />
+              <span className="truncate max-w-[160px]">{candidate.filename}</span>
             </p>
           </div>
         </div>
-
-        {/* Fit Score Gauge / Pill */}
-        <div className="flex flex-col items-end">
-          <Badge variant={getScoreBadgeVariant(candidate.fit_score)} size="md">
-            {candidate.fit_score.toFixed(1)}% Match
-          </Badge>
-          <span className="text-[10px] text-[var(--text-muted)] mt-1 font-medium">Overall Fit Score</span>
-        </div>
+        <ScoreGauge value={candidate.fit_score} size={72} stroke={7} showValue={true} />
       </div>
 
-      {/* Metric Breakdown Bars */}
+      <span className="text-[11px] font-semibold self-start px-2 py-0.5 rounded-full" style={{ color: tier.tone, background: 'var(--bg-elevated)' }}>
+        {tier.label}
+      </span>
+
+      {/* Sub-scores */}
       <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)]">
-        <div>
-          <div className="flex justify-between text-[11px] font-medium text-[var(--text-secondary)] mb-1">
-            <span>Keyword Match</span>
-            <span className="text-[var(--text-heading)]">{candidate.keyword_score}%</span>
-          </div>
-          <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
-              style={{ width: `${candidate.keyword_score}%` }}
-            />
-          </div>
-        </div>
-
-        <div>
-          <div className="flex justify-between text-[11px] font-medium text-[var(--text-secondary)] mb-1">
-            <span>Experience Score</span>
-            <span className="text-[var(--text-heading)]">{candidate.experience_score}%</span>
-          </div>
-          <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
-              style={{ width: `${candidate.experience_score}%` }}
-            />
-          </div>
-        </div>
+        <Meter label="Keyword" value={candidate.keyword_score} />
+        <Meter label="Experience" value={candidate.experience_score} />
       </div>
 
-      {/* Matching Skills Tags */}
-      <div>
-        <span className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider block mb-2">
-          Matched Skills ({candidate.matching_skills.length}):
-        </span>
+      {/* Skills */}
+      <div className="space-y-2">
         <div className="flex flex-wrap gap-1.5">
           {candidate.matching_skills.slice(0, 5).map((skill, i) => (
-            <Badge key={i} variant="purple" size="sm">
-              {skill}
-            </Badge>
+            <span key={i} className="chip chip-ok px-2 py-0.5 text-[11px]">{skill}</span>
           ))}
           {candidate.matching_skills.length > 5 && (
-            <span className="text-[10px] font-medium text-[var(--text-muted)] self-center">
-              +{candidate.matching_skills.length - 5} more
+            <span className="text-[10px] font-medium text-[var(--text-muted)] self-center font-mono">
+              +{candidate.matching_skills.length - 5}
             </span>
           )}
+          {candidate.matching_skills.length === 0 && (
+            <span className="text-[11px] text-[var(--text-muted)]">No direct skill matches</span>
+          )}
         </div>
+        {candidate.missing_skills.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {candidate.missing_skills.slice(0, 3).map((skill, i) => (
+              <span key={i} className="chip chip-bad px-2 py-0.5 text-[11px]">{skill}</span>
+            ))}
+            {candidate.missing_skills.length > 3 && (
+              <span className="text-[10px] font-medium text-[var(--text-muted)] self-center font-mono">
+                +{candidate.missing_skills.length - 3} missing
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Summary Snippet */}
-      <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed italic bg-[var(--bg-surface)] p-2.5 rounded-lg border border-[var(--border-color)]">
-        "{candidate.summary}"
-      </p>
-
-      {/* Footer Action */}
       <button
         onClick={() => onOpenDetail(candidate)}
-        className="w-full py-2.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-indigo-600/90 text-[var(--text-heading)] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all group-hover:shadow-lg group-hover:shadow-indigo-500/10"
+        className="btn btn-secondary w-full py-2.5 text-xs mt-auto focus-ring"
       >
-        <span>View Full Candidate Analysis</span>
+        <span>View full analysis</span>
         <ChevronRight className="w-4 h-4" />
       </button>
     </motion.div>
